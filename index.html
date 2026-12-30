@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسيو مصطفى جبر | Monsieur Mostafa Gabr</title>
+  <script src="assets/tailwind-play.js"></script>
+  <script src="assets/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/fonts.css">
+    <style>
+    :root {
+      --navy: #1E3A5F;
+      --navy-dark: #152942;
+      --terracotta: #C86446;
+      --terracotta-dark: #AE5136;
+      --cream: #FAF7F2;
+      --sand: #F0EAE0;
+      --ink: #1F2937;
+      --muted: #64748B;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    html[lang="fr"] body {
+      font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    .font-serif-fr { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* 3D Flashcard Flip */
+    .flashcard-scene { perspective: 1200px; }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F0EAE0; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Accordion smooth reveal */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .faq-item.open .faq-content { grid-template-rows: 1fr; }
+    .faq-inner { overflow: hidden; }
+    .faq-chevron { transition: transform 0.3s ease; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#C86446]/20 selection:text-[#1E3A5F]">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur border-b border-[#E6DDD0]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-[#1E3A5F] text-white flex items-center justify-center shadow-sm group-hover:bg-[#C86446] transition-colors">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-[#1E3A5F] text-sm sm:text-base" data-i18n="brand">مسيو مصطفى جبر</div>
+          <div class="text-[11px] text-[#64748B] font-serif-fr tracking-wide" data-i18n="brand_sub">Monsieur Mostafa Gabr</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#334155]">
+        <a href="#courses" class="hover:text-[#C86446] transition-colors whitespace-nowrap" data-i18n="nav_courses">الدورات</a>
+        <a href="#practice" class="hover:text-[#C86446] transition-colors whitespace-nowrap" data-i18n="nav_practice">المختبر التفاعلي</a>
+        <a href="#pricing" class="hover:text-[#C86446] transition-colors whitespace-nowrap" data-i18n="nav_pricing">الباقات</a>
+        <a href="#faq" class="hover:text-[#C86446] transition-colors whitespace-nowrap" data-i18n="nav_faq">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="langToggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D8CEBF] bg-white text-xs sm:text-sm font-semibold text-[#1E3A5F] hover:border-[#1E3A5F] hover:bg-[#F0EAE0] transition-colors cursor-pointer whitespace-nowrap">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-[#C86446]"></i>
+          <span id="langToggleLabel">Français</span>
+        </button>
+
+        <button type="button" data-open-booking="trial" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C86446] hover:bg-[#AE5136] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap">
+          <span data-i18n="nav_book">احجز حصة</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Menu" class="md:hidden p-2 rounded-lg text-[#1E3A5F] hover:bg-[#F0EAE0] transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-[#E6DDD0] bg-[#FAF7F2] px-4 py-3 space-y-2">
+      <a href="#courses" class="block py-2 px-3 rounded-lg text-sm font-medium text-[#1E3A5F] hover:bg-[#F0EAE0]" data-i18n="nav_courses">الدورات</a>
+      <a href="#practice" class="block py-2 px-3 rounded-lg text-sm font-medium text-[#1E3A5F] hover:bg-[#F0EAE0]" data-i18n="nav_practice">المختبر التفاعلي</a>
+      <a href="#pricing" class="block py-2 px-3 rounded-lg text-sm font-medium text-[#1E3A5F] hover:bg-[#F0EAE0]" data-i18n="nav_pricing">الباقات</a>
+      <a href="#faq" class="block py-2 px-3 rounded-lg text-sm font-medium text-[#1E3A5F] hover:bg-[#F0EAE0]" data-i18n="nav_faq">الأسئلة الشائعة</a>
+      <button type="button" data-open-booking="trial" class="w-full mt-2 py-2.5 px-4 rounded-full bg-[#C86446] text-white text-sm font-semibold" data-i18n="nav_book">احجز حصة</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-12 sm:py-16 lg:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBF0F5] text-[#1E3A5F] text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#C86446]"></span>
+            <span data-i18n="hero_badge">مع Monsieur Mostafa Gabr · عربي وفرنسي</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1E3A5F] leading-tight" data-i18n="hero_title">
+            اتعلّم الفرنسية بثقة وبطريقة ممتعة تناسبك
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl" data-i18n="hero_desc">
+            منصة تعليمية ثنائية اللغة (عربي / فرنسي) بتجمع بين الشرح الواضح، المحادثة الحقيقية، والتدريب التفاعلي عشان تتكلم وتقرأ بطلاقة من أول أسبوع.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" data-open-booking="trial" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C86446] hover:bg-[#AE5136] text-white font-semibold shadow-sm transition-all cursor-pointer">
+              <i data-lucide="calendar-check" class="w-4 h-4"></i>
+              <span data-i18n="hero_cta_primary">احجز حصة تجريبية مجانية</span>
+            </button>
+            <a href="#practice" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#F0EAE0] text-[#1E3A5F] font-semibold border border-[#D8CEBF] transition-all">
+              <i data-lucide="sparkles" class="w-4 h-4 text-[#C86446]"></i>
+              <span data-i18n="hero_cta_secondary">جرّب المختبر التفاعلي</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-[#E6DDD0]">
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#1E3A5F]">A1 → B2</div>
+              <div class="text-xs text-[#64748B]" data-i18n="stat_1">جميع المستويات</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#1E3A5F]">1-on-1</div>
+              <div class="text-xs text-[#64748B]" data-i18n="stat_2">حصص فردية أو مجموعات</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#1E3A5F]">100%</div>
+              <div class="text-xs text-[#64748B]" data-i18n="stat_3">أونلاين ومرن</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-[#F0EAE0]">
+            <img
+              src="assets/hero.jpg"
+              alt="Desk for learning French and Arabic"
+              class="w-full h-auto max-w-full object-cover aspect-[16/9] sm:aspect-[4/3] lg:aspect-[16/11]"
+            />
+            <div class="absolute bottom-4 start-4 end-4 sm:end-auto bg-white/95 backdrop-blur px-4 py-3 rounded-2xl shadow-lg border border-[#E6DDD0] flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#FAF0EB] text-[#C86446] flex items-center justify-center shrink-0">
+                <i data-lucide="volume-2" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-[#1E3A5F] font-serif-fr" dir="ltr" lang="fr">Bonjour ! Comment ça va ?</div>
+                <div class="text-xs text-[#64748B]" data-i18n="hero_card_sub">انطق صح وتمرّن بالصوت داخل الموقع</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-14 sm:py-16 bg-white border-y border-[#E6DDD0]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="space-y-2 max-w-xl">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#C86446]" data-i18n="courses_kicker">المناهج والمسارات</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E3A5F]" data-i18n="courses_title">اختر المسار المناسب لمستواك</h2>
+            <p class="text-sm sm:text-base text-[#64748B]" data-i18n="courses_desc">سواء كنت بتبدأ من الصفر أو بتجهز لسفر، دراسة، أو امتحان، هتلاقي منهج واضح ومنظم.</p>
+          </div>
+
+          <div id="courseFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="course-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-[#1E3A5F] text-white" data-i18n="filter_all">الكل</button>
+            <button type="button" data-filter="beginner" class="course-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-[#F0EAE0] text-[#1E3A5F] hover:bg-[#E4DACB]" data-i18n="filter_beginner">مبتدئ</button>
+            <button type="button" data-filter="intermediate" class="course-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-[#F0EAE0] text-[#1E3A5F] hover:bg-[#E4DACB]" data-i18n="filter_intermediate">متوسط</button>
+            <button type="button" data-filter="conversation" class="course-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-[#F0EAE0] text-[#1E3A5F] hover:bg-[#E4DACB]" data-i18n="filter_conversation">محادثة</button>
+          </div>
+        </div>
+
+        <div id="courseGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Practice Lab -->
+    <section id="practice" class="py-14 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center space-y-2 mb-8">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#C86446]" data-i18n="lab_kicker">تدرّب الآن مجاناً</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E3A5F]" data-i18n="lab_title">المختبر التفاعلي: فرنسي ↔ عربي</h2>
+          <p class="text-sm sm:text-base text-[#64748B]" data-i18n="lab_desc">اقلب البطاقة عشان تشوف المعنى، اسمع النطق الفرنسي، واختبر نفسك في اختبار سريع.</p>
+        </div>
+
+        <div class="flex justify-center mb-8">
+          <div class="inline-flex p-1.5 rounded-full bg-[#EAE2D6] border border-[#DED4C5]">
+            <button type="button" id="tabFlashcards" class="px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer bg-[#1E3A5F] text-white shadow-sm" data-i18n="tab_flashcards">بطاقات الحفظ</button>
+            <button type="button" id="tabQuiz" class="px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer text-[#1E3A5F] hover:text-[#C86446]" data-i18n="tab_quiz">اختبار سريع</button>
+          </div>
+        </div>
+
+        <!-- Flashcards View -->
+        <div id="flashcardsView" class="space-y-6">
+          <div id="flashcardCategories" class="flex flex-wrap justify-center gap-2"></div>
+
+          <div class="flashcard-scene w-full max-w-xl mx-auto h-72 sm:h-80 cursor-pointer" id="flashcardContainer" role="button" tabindex="0" aria-label="Flip flashcard">
+            <div class="flashcard-inner" id="flashcardInner">
+              <div class="flashcard-face bg-white rounded-3xl border border-[#E6DDD0] shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span id="fcCategoryBadge" class="px-3 py-1 rounded-full bg-[#EBF0F5] text-[#1E3A5F] text-xs font-semibold"></span>
+                  <button type="button" id="fcSpeakBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF0EB] text-[#C86446] hover:bg-[#C86446] hover:text-white text-xs font-semibold transition-colors cursor-pointer">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                    <span data-i18n="btn_listen">استمع للنطق</span>
+                  </button>
+                </div>
+
+                <div class="text-center space-y-2">
+                  <div id="fcFrench" class="text-2xl sm:text-4xl font-bold text-[#1E3A5F] font-serif-fr" dir="ltr"></div>
+                  <div id="fcPhonetic" class="text-sm text-[#64748B]" dir="ltr"></div>
+                </div>
+
+                <div class="text-center text-xs text-[#94A3B8] flex items-center justify-center gap-1.5">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="fc_hint_front">اضغط على البطاقة لإظهار المعنى بالعربي</span>
+                </div>
+              </div>
+
+              <div class="flashcard-face flashcard-back bg-[#1E3A5F] text-white rounded-3xl shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold" data-i18n="fc_meaning_label">المعنى</span>
+                  <span id="fcProgressBack" class="text-xs text-white/70"></span>
+                </div>
+
+                <div class="text-center space-y-4">
+                  <div id="fcArabic" class="text-2xl sm:text-3xl font-bold" dir="rtl"></div>
+                  <div class="bg-white/10 rounded-2xl p-3.5 space-y-1">
+                    <div id="fcExampleFr" class="text-sm font-medium text-[#FDE6DC]" dir="ltr"></div>
+                    <div id="fcExampleAr" class="text-xs text-white/80" dir="rtl"></div>
+                  </div>
+                </div>
+
+                <div class="text-center text-xs text-white/65" data-i18n="fc_hint_back">اضغط للعودة للكلمة الفرنسية</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-4">
+            <button type="button" id="fcPrev" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#D8CEBF] text-[#1E3A5F] hover:bg-[#F0EAE0] text-sm font-semibold transition-colors cursor-pointer">
+              <i data-lucide="chevron-right" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+              <span data-i18n="btn_prev">السابق</span>
+            </button>
+            <span id="fcCounter" class="text-sm font-bold text-[#1E3A5F] min-w-[4rem] text-center">1 / 9</span>
+            <button type="button" id="fcNext" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#D8CEBF] text-[#1E3A5F] hover:bg-[#F0EAE0] text-sm font-semibold transition-colors cursor-pointer">
+              <span data-i18n="btn_next">التالي</span>
+              <i data-lucide="chevron-left" class="w-4 h-4 rtl:rotate-0 ltr:rotate-180"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quizView" class="hidden max-w-xl mx-auto">
+          <div class="bg-white rounded-3xl border border-[#E6DDD0] shadow-lg p-6 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+              <span id="quizProgressText"></span>
+              <span id="quizScoreText" class="text-[#1E3A5F]"></span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#F0EAE0] overflow-hidden">
+              <div id="quizProgressBar" class="h-full bg-[#C86446] transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div id="quizBody" class="space-y-5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-14 sm:py-16 bg-white border-y border-[#E6DDD0]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center space-y-3 mb-10">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#C86446]" data-i18n="pricing_kicker">خطط الاشتراك</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E3A5F]" data-i18n="pricing_title">باقات مرنة تناسب وقتك وهدفك</h2>
+          <p class="text-sm sm:text-base text-[#64748B] max-w-lg mx-auto" data-i18n="pricing_desc">باقات شهرية واضحة بدون رسوم خفية. الاشتراك ربع السنوي يوفّر 20% ويُدفع مرة واحدة كل 3 شهور.</p>
+
+          <div class="pt-3 inline-flex items-center gap-3">
+            <span id="labelMonthly" class="text-sm font-bold text-[#1E3A5F]" data-i18n="bill_monthly">شهري</span>
+            <button type="button" id="billingToggle" aria-label="Toggle billing period" class="relative w-14 h-7 rounded-full bg-[#1E3A5F] transition-colors cursor-pointer">
+              <span id="billingKnob" class="absolute top-1 start-1 w-5 h-5 rounded-full bg-white shadow transition-transform"></span>
+            </button>
+            <span id="labelQuarterly" class="text-sm font-medium text-[#64748B]" data-i18n="bill_quarterly">3 شهور</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#FAF0EB] text-[#C86446] text-xs font-bold" data-i18n="bill_save">وفّر 20%</span>
+          </div>
+        </div>
+
+        <div id="pricingGrid" class="grid md:grid-cols-3 gap-6 items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-14 sm:py-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center space-y-2 mb-10">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#C86446]" data-i18n="faq_kicker">عندك سؤال؟</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E3A5F]" data-i18n="faq_title">الأسئلة الشائعة</h2>
+        </div>
+
+        <div id="faqList" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#1E3A5F] text-white py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
+          <i data-lucide="book-open" class="w-4 h-4 text-[#FDE6DC]"></i>
+        </div>
+        <div>
+          <div class="font-bold text-sm" data-i18n="brand">مسيو مصطفى جبر</div>
+          <div class="text-xs text-white/70" data-i18n="footer_tagline">تعليم اللغة الفرنسية مع مسيو مصطفى جبر ببساطة وإتقان</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 text-xs text-white/80">
+        <a href="#courses" class="hover:text-white transition-colors" data-i18n="nav_courses">الدورات</a>
+        <a href="#practice" class="hover:text-white transition-colors" data-i18n="nav_practice">المختبر التفاعلي</a>
+        <a href="#pricing" class="hover:text-white transition-colors" data-i18n="nav_pricing">الباقات</a>
+        <button type="button" data-open-booking="trial" class="hover:text-white transition-colors cursor-pointer" data-i18n="nav_book">احجز حصة</button>
+      </div>
+
+      <a href="https://wa.me/201141382219" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-white/85 hover:text-white transition-colors" dir="ltr">
+        <i data-lucide="message-circle" class="w-4 h-4 text-[#FDE6DC]"></i>
+        <span>01141382219</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-[#E6DDD0] overflow-hidden">
+      <div class="px-6 py-4 bg-[#FAF7F2] border-b border-[#E6DDD0] flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-[#1E3A5F]" data-i18n="modal_title">احجز حصتك التجريبية</h3>
+          <p class="text-xs text-[#64748B]" data-i18n="modal_sub">اختار ميعادك المناسب مع مسيو مصطفى جبر لتأكيد رابط الحصة</p>
+        </div>
+        <button type="button" id="closeModalBtn" aria-label="Close" class="p-1.5 rounded-full hover:bg-[#EAE2D6] text-[#64748B] cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="bookingForm" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#1E3A5F] mb-1.5" for="bookName" data-i18n="field_name">الاسم الكامل</label>
+          <input id="bookName" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-[#D8CEBF] focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 focus:border-[#1E3A5F] text-sm" data-i18n-placeholder="ph_name" placeholder="مثال: سارة أحمد" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#1E3A5F] mb-1.5" for="bookContact" data-i18n="field_contact">رقم واتساب أو البريد الإلكتروني</label>
+          <input id="bookContact" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-[#D8CEBF] focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/20 focus:border-[#1E3A5F] text-sm" data-i18n-placeholder="ph_contact" placeholder="example@email.com" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#1E3A5F] mb-1.5" for="bookLevel" data-i18n="field_level">المستوى</label>
+            <select id="bookLevel" class="w-full px-3 py-2.5 rounded-xl border border-[#D8CEBF] bg-white text-sm focus:outline-none focus:border-[#1E3A5F]">
+              <option value="A1">A1 - مبتدئ تماماً</option>
+              <option value="A2">A2 - أساسي</option>
+              <option value="B1">B1 - متوسط</option>
+              <option value="B2">B2 - فوق المتوسط</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#1E3A5F] mb-1.5" for="bookTime" data-i18n="field_time">الوقت المفضل</label>
+            <select id="bookTime" class="w-full px-3 py-2.5 rounded-xl border border-[#D8CEBF] bg-white text-sm focus:outline-none focus:border-[#1E3A5F]">
+              <option value="morning" data-i18n="time_morning">صباحاً (9ص - 1ظ)</option>
+              <option value="afternoon" data-i18n="time_afternoon">ظهراً (2م - 6م)</option>
+              <option value="evening" data-i18n="time_evening">مساءً (7م - 10م)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#1E3A5F] mb-1.5" for="bookPlan" data-i18n="field_plan">الدورة / الباقة</label>
+          <input id="bookPlan" type="text" readonly class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E6DDD0] text-sm font-medium text-[#1E3A5F]" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-full bg-[#C86446] hover:bg-[#AE5136] text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer" data-i18n="btn_confirm_booking">إرسال الحجز عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 start-1/2 -translate-x-1/2 z-50 bg-[#1E3A5F] text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#FDE6DC]"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script>
+    const i18n = {
+      ar: {
+        brand: "مسيو مصطفى جبر",
+        brand_sub: "Monsieur Mostafa Gabr",
+        nav_courses: "الدورات",
+        nav_practice: "المختبر التفاعلي",
+        nav_pricing: "الباقات",
+        nav_faq: "الأسئلة الشائعة",
+        nav_book: "احجز حصة",
+        hero_badge: "مع Monsieur Mostafa Gabr · عربي وفرنسي",
+        hero_title: "اتعلّم الفرنسية بثقة وبطريقة ممتعة تناسبك",
+        hero_desc: "منصة تعليمية ثنائية اللغة (عربي / فرنسي) بتجمع بين الشرح الواضح، المحادثة الحقيقية، والتدريب التفاعلي عشان تتكلم وتقرأ بطلاقة من أول أسبوع.",
+        hero_cta_primary: "احجز حصة تجريبية مجانية",
+        hero_cta_secondary: "جرّب المختبر التفاعلي",
+        stat_1: "جميع المستويات",
+        stat_2: "حصص فردية أو مجموعات",
+        stat_3: "أونلاين ومرن",
+        hero_card_sub: "انطق صح وتمرّن بالصوت داخل الموقع",
+        courses_kicker: "المناهج والمسارات",
+        courses_title: "اختر المسار المناسب لمستواك",
+        courses_desc: "سواء كنت بتبدأ من الصفر أو بتجهز لسفر، دراسة، أو امتحان، هتلاقي منهج واضح ومنظم.",
+        filter_all: "الكل",
+        filter_beginner: "مبتدئ",
+        filter_intermediate: "متوسط",
+        filter_conversation: "محادثة",
+        course_sessions: "حصة",
+        course_book_btn: "سجّل الآن",
+        lab_kicker: "تدرّب الآن مجاناً",
+        lab_title: "المختبر التفاعلي: فرنسي ↔ عربي",
+        lab_desc: "اقلب البطاقة عشان تشوف المعنى، اسمع النطق الفرنسي، واختبر نفسك في اختبار سريع.",
+        tab_flashcards: "بطاقات الحفظ",
+        tab_quiz: "اختبار سريع",
+        btn_listen: "استمع للنطق",
+        fc_hint_front: "اضغط على البطاقة لإظهار المعنى بالعربي",
+        fc_hint_back: "اضغط للعودة للكلمة الفرنسية",
+        fc_meaning_label: "المعنى بالعربي",
+        btn_prev: "السابق",
+        btn_next: "التالي",
+        pricing_kicker: "خطط الاشتراك",
+        pricing_title: "باقات مرنة تناسب وقتك وهدفك",
+        pricing_desc: "باقات شهرية واضحة بدون رسوم خفية. الاشتراك ربع السنوي يوفّر 20% ويُدفع مرة واحدة كل 3 شهور.",
+        bill_monthly: "شهري",
+        bill_quarterly: "3 شهور",
+        bill_save: "وفّر 20%",
+        per_month: "ج.م / شهرياً",
+        popular_badge: "الأكثر طلباً",
+        choose_plan: "اختر الباقة",
+        faq_kicker: "عندك سؤال؟",
+        faq_title: "الأسئلة الشائعة",
+        footer_tagline: "تعليم اللغة الفرنسية مع مسيو مصطفى جبر ببساطة وإتقان",
+        modal_title: "احجز حصتك التجريبية",
+        modal_sub: "اختار ميعادك المناسب مع مسيو مصطفى جبر لتأكيد رابط الحصة",
+        field_name: "الاسم الكامل",
+        ph_name: "مثال: سارة أحمد",
+        field_contact: "رقم واتساب أو البريد الإلكتروني",
+        ph_contact: "example@email.com",
+        field_level: "المستوى",
+        field_time: "الوقت المفضل",
+        time_morning: "صباحاً (9ص - 1ظ)",
+        time_afternoon: "ظهراً (2م - 6م)",
+        time_evening: "مساءً (7م - 10م)",
+        field_plan: "الدورة / الباقة",
+        btn_confirm_booking: "إرسال الحجز عبر واتساب",
+        toast_booked: "جاري فتح واتساب لإرسال تفاصيل الحجز إلى مسيو مصطفى جبر...",
+        toast_no_speech: "المتصفح لا يدعم النطق الصوتي تلقائياً.",
+        quiz_q_of: "سؤال {n} من {total}",
+        quiz_score: "النتيجة: {s}",
+        quiz_prompt: "ما معنى هذه العبارة الفرنسية؟",
+        quiz_correct: "إجابة صحيحة! ممتاز",
+        quiz_wrong: "إجابة غير صحيحة — الإجابة الصحيحة هي:",
+        quiz_finish_title: "أحسنت! خلصت الاختبار",
+        quiz_finish_msg: "درجتك: {s} من {total}",
+        quiz_retry: "أعد الاختبار",
+        quiz_next: "السؤال التالي",
+        trial_label: "حصة تجريبية مجانية"
+      },
+      fr: {
+        brand: "Monsieur Mostafa Gabr",
+        brand_sub: "مسيو مصطفى جبر",
+        nav_courses: "Cours",
+        nav_practice: "Laboratoire",
+        nav_pricing: "Tarifs",
+        nav_faq: "FAQ",
+        nav_book: "Réserver",
+        hero_badge: "Avec Monsieur Mostafa Gabr · Arabe & Français",
+        hero_title: "Apprenez le français avec confiance et plaisir",
+        hero_desc: "Une plateforme bilingue (français / arabe) qui réunit explications claires, conversation réelle et exercices interactifs dès la première semaine.",
+        hero_cta_primary: "Réserver un cours d'essai gratuit",
+        hero_cta_secondary: "Essayer le laboratoire",
+        stat_1: "Tous niveaux",
+        stat_2: "Individuel ou groupe",
+        stat_3: "100% en ligne",
+        hero_card_sub: "Écoutez la prononciation directement sur le site",
+        courses_kicker: "Programmes & Parcours",
+        courses_title: "Choisissez le parcours adapté à votre niveau",
+        courses_desc: "Que vous partiez de zéro ou prépariez un voyage, un examen ou une expatriation, suivez une méthode structurée.",
+        filter_all: "Tous",
+        filter_beginner: "Débutant",
+        filter_intermediate: "Intermédiaire",
+        filter_conversation: "Conversation",
+        course_sessions: "séances",
+        course_book_btn: "S'inscrire",
+        lab_kicker: "Pratiquez gratuitement",
+        lab_title: "Laboratoire interactif : Français ↔ Arabe",
+        lab_desc: "Retournez la carte pour voir la traduction, écoutez l'audio et testez vos acquis avec le quiz.",
+        tab_flashcards: "Cartes mémoire",
+        tab_quiz: "Quiz rapide",
+        btn_listen: "Écouter",
+        fc_hint_front: "Cliquez pour voir la traduction en arabe",
+        fc_hint_back: "Cliquez pour revenir au français",
+        fc_meaning_label: "Traduction arabe",
+        btn_prev: "Précédent",
+        btn_next: "Suivant",
+        pricing_kicker: "Nos formules",
+        pricing_title: "Des tarifs flexibles selon votre rythme",
+        pricing_desc: "Formules mensuelles claires, sans frais cachés. La formule trimestrielle offre 20% et se règle une fois tous les trois mois.",
+        bill_monthly: "Mensuel",
+        bill_quarterly: "Trimestriel",
+        bill_save: "-20%",
+        per_month: "EGP / mois",
+        popular_badge: "Le plus choisi",
+        choose_plan: "Choisir ce plan",
+        faq_kicker: "Une question ?",
+        faq_title: "Questions fréquentes",
+        footer_tagline: "Cours de français avec Monsieur Mostafa Gabr",
+        modal_title: "Réservez votre cours d'essai",
+        modal_sub: "Choisissez un créneau avec Monsieur Mostafa Gabr",
+        field_name: "Nom complet",
+        ph_name: "Ex : Sara Ahmed",
+        field_contact: "WhatsApp ou e-mail",
+        ph_contact: "example@email.com",
+        field_level: "Niveau",
+        field_time: "Créneau préféré",
+        time_morning: "Matin (9h - 13h)",
+        time_afternoon: "Après-midi (14h - 18h)",
+        time_evening: "Soir (19h - 22h)",
+        field_plan: "Cours / Formule",
+        btn_confirm_booking: "Envoyer sur WhatsApp",
+        toast_booked: "Ouverture de WhatsApp avec votre demande pour Monsieur Mostafa Gabr...",
+        toast_no_speech: "La synthèse vocale n'est pas disponible sur ce navigateur.",
+        quiz_q_of: "Question {n} sur {total}",
+        quiz_score: "Score : {s}",
+        quiz_prompt: "Que signifie cette expression française ?",
+        quiz_correct: "Bonne réponse ! Bravo",
+        quiz_wrong: "Incorrect — la bonne réponse est :",
+        quiz_finish_title: "Bravo ! Quiz terminé",
+        quiz_finish_msg: "Votre score : {s} sur {total}",
+        quiz_retry: "Recommencer",
+        quiz_next: "Question suivante",
+        trial_label: "Cours d'essai gratuit"
+      }
+    };
+
+    const coursesData = [
+      { id: "a1", level: "beginner", badge: "A1", sessions: 16, title: { ar: "التأسيس في الفرنسية من الصفر", fr: "Fondamentaux du français (A1)" }, desc: { ar: "الحروف، النطق الصحيح، التعارف، والأفعال الأساسية عشان تبدأ تكوّن جمل بسيطة.", fr: "Alphabet, prononciation, présentations et verbes essentiels pour vos premières phrases." } },
+      { id: "a2", level: "beginner", badge: "A2", sessions: 16, title: { ar: "الفرنسية للحياة اليومية", fr: "Français du quotidien (A2)" }, desc: { ar: "المواقف العملية: التسوق، المطعم، السفر، وحجز المواعيد بثقة.", fr: "Situations pratiques : courses, restaurant, voyage et prise de rendez-vous." } },
+      { id: "b1", level: "intermediate", badge: "B1", sessions: 20, title: { ar: "إتقان القواعد والسرد", fr: "Grammaire & expression (B1)" }, desc: { ar: "الأزمنة الماضية والمستقبل، كتابة إيميلات، والتعبير عن الرأي بوضوح.", fr: "Temps du passé et futur, rédaction d'e-mails et expression de votre opinion." } },
+      { id: "b2", level: "intermediate", badge: "B2", sessions: 20, title: { ar: "التحضير لامتحان DELF B2", fr: "Préparation DELF B2" }, desc: { ar: "تدريب مكثف على الاستماع، القراءة، الكتابة الأكاديمية، والمناقشة.", fr: "Entraînement intensif à la compréhension, l'essai argumenté et l'oral." } },
+      { id: "conv", level: "conversation", badge: "Oral", sessions: 12, title: { ar: "نادي المحادثة الحرة", fr: "Club de conversation" }, desc: { ar: "جلسات تفاعلية لتكسير حاجز الخجل وتحسين الطلاقة ومخارج الحروف.", fr: "Séances interactives pour gagner en aisance, fluidité et confiance à l'oral." } },
+      { id: "kids", level: "conversation", badge: "Kids / Teens", sessions: 12, title: { ar: "فرنسي مبسط للطلاب", fr: "Français scolaire & ados" }, desc: { ar: "مراجعة المناهج المدرسية بأسلوب مبسط مع ألعاب وأنشطة تفاعلية.", fr: "Soutien scolaire ludique avec exercices interactifs et suivi personnalisé." } }
+    ];
+
+    const flashcardCategories = [
+      { id: "all", ar: "الكل", fr: "Tous" },
+      { id: "greetings", ar: "تحيات", fr: "Salutations" },
+      { id: "travel", ar: "سفر", fr: "Voyage" },
+      { id: "cafe", ar: "مطعم وكافيه", fr: "Café" }
+    ];
+
+    const flashcardsData = [
+      { cat: "greetings", fr: "Bonjour, enchanté !", ph: "بونجور، أونشانتيه", ar: "صباح الخير، تشرفت بمعرفتك!", exFr: "Bonjour, enchanté de faire votre connaissance.", exAr: "صباح الخير، سعيد بالتعرف عليك." },
+      { cat: "greetings", fr: "Comment allez-vous ?", ph: "كومون تاليه فو؟", ar: "كيف حالك؟ (بصيغة رسمية)", exFr: "Bonjour Monsieur, comment allez-vous aujourd'hui ?", exAr: "صباح الخير سيدي، كيف حالك اليوم؟" },
+      { cat: "greetings", fr: "Merci beaucoup", ph: "ميرسي بوكو", ar: "شكراً جزيلاً", exFr: "Merci beaucoup pour votre aide !", exAr: "شكراً جزيلاً على مساعدتك!" },
+      { cat: "travel", fr: "Où est la gare ?", ph: "أو إيه لا جار؟", ar: "أين محطة القطار؟", exFr: "Excusez-moi, où est la gare la plus proche ?", exAr: "عفواً، أين أقرب محطة قطار؟" },
+      { cat: "travel", fr: "Un billet pour Paris", ph: "أن بييه بور باري", ar: "تذكرة إلى باريس", exFr: "Je voudrais un billet aller simple pour Paris.", exAr: "أريد تذكرة ذهاب فقط إلى باريس." },
+      { cat: "travel", fr: "Parlez-vous arabe ?", ph: "بارليه فو أراب؟", ar: "هل تتحدث العربية؟", exFr: "Pardon, parlez-vous un peu arabe ?", exAr: "عذراً، هل تتحدث قليلاً من العربية؟" },
+      { cat: "cafe", fr: "Un café, s'il vous plaît", ph: "أن كافيه، سيل فو بليه", ar: "قهوة من فضلك", exFr: "Un café noir et un croissant, s'il vous plaît.", exAr: "قهوة سادة وكرواسون من فضلك." },
+      { cat: "cafe", fr: "L'addition, s'il vous plaît", ph: "لاديسيون، سيل فو بليه", ar: "الحساب من فضلك", exFr: "Monsieur, l'addition, s'il vous plaît.", exAr: "لو سمحت، الحساب من فضلك." },
+      { cat: "cafe", fr: "C'est délicieux !", ph: "سيه ديليسيو!", ar: "إنه لذيذ جداً!", exFr: "Merci, ce plat est vraiment délicieux.", exAr: "شكراً، هذا الطبق لذيذ حقاً." }
+    ];
+
+    const quizData = [
+      { fr: "Enchanté !", options: [{ ar: "تشرفت بمعرفتك", fr: "Ravi de vous rencontrer" }, { ar: "إلى اللقاء غداً", fr: "À demain" }, { ar: "كم السعر؟", fr: "Combien ça coûte ?" }], answer: 0 },
+      { fr: "L'addition, s'il vous plaît", options: [{ ar: "أين المخرج؟", fr: "Où est la sortie ?" }, { ar: "الحساب من فضلك", fr: "La note au restaurant" }, { ar: "أنا مسافر اليوم", fr: "Je voyage aujourd'hui" }], answer: 1 },
+      { fr: "Où est la gare ?", options: [{ ar: "ما اسمك؟", fr: "Comment vous appelez-vous ?" }, { ar: "الوقت متأخر", fr: "Il est tard" }, { ar: "أين محطة القطار؟", fr: "Demander la gare" }], answer: 2 },
+      { fr: "C'est délicieux !", options: [{ ar: "إنه لذيذ جداً!", fr: "Un plat savoureux" }, { ar: "الجو بارد", fr: "Il fait froid" }, { ar: "هذا غالٍ", fr: "C'est cher" }], answer: 0 }
+    ];
+
+    const pricingData = [
+      { id: "starter", monthly: 650, featured: false, title: { ar: "باقة التأسيس", fr: "Essentiel" }, desc: { ar: "مناسبة للبداية في مجموعة صغيرة منظمة.", fr: "Idéal pour démarrer en petit groupe." }, features: { ar: ["4 حصص مباشرة شهرياً", "ملخصات PDF عربي/فرنسي", "مجموعة متابعة للأسئلة"], fr: ["4 séances en direct / mois", "Fiches PDF français/arabe", "Groupe de suivi"] } },
+      { id: "pro", monthly: 1100, featured: true, title: { ar: "باقة الانطلاق", fr: "Intensif" }, desc: { ar: "أسرع طريق للتحدث بثقة وإتقان القواعد.", fr: "La voie rapide vers une aisance réelle." }, features: { ar: ["8 حصص مباشرة شهرياً", "تصحيح واجبات وتدريب نطق", "دخول كامل للمختبر التفاعلي", "تقييم مستوى شهري"], fr: ["8 séances en direct / mois", "Corrections & prononciation", "Accès complet aux exercices", "Bilan mensuel"] } },
+      { id: "vip", monthly: 1950, featured: false, title: { ar: "باقة فردية 1-on-1", fr: "Coaching 1-on-1" }, desc: { ar: "منهج مفصّل بالكامل ومواعيد مرنة ليك.", fr: "Programme sur mesure et horaires flexibles." }, features: { ar: ["8 حصص فردية خاصة", "جدول مرن حسب وقتك", "تحضير مخصص للسفر أو الامتحان"], fr: ["8 séances individuelles", "Horaires flexibles", "Préparation examen ou voyage"] } }
+    ];
+
+    const faqData = [
+      { q: { ar: "هل الحصص أونلاين وتناسب المبتدئين تماماً؟", fr: "Les cours sont-ils adaptés aux grands débutants ?" }, a: { ar: "أيوه، كل الحصص أونلاين وبنبدأ معاك من الصفر بشرح مبسط بالعربي والفرنسي لحد ما تتعود تفكر بالفرنساوي.", fr: "Oui, tout se passe en ligne et nous commençons de zéro avec des explications bilingues claires et progressives." } },
+      { q: { ar: "بتشتغلوا إزاي على النطق والمحادثة؟", fr: "Comment travaillez-vous la prononciation ?" }, a: { ar: "في كل حصة بنخصص وقت حقيقي للمحادثة وتصحيح مخارج الحروف، مع تدريبات صوتية يومية بسيطة بين الحصص.", fr: "Chaque séance inclut un temps de parole actif, des corrections bienveillantes et de courts exercices audio." } },
+      { q: { ar: "هل أقدر أغيّر ميعاد الحصة لو حصلي ظرف؟", fr: "Puis-je déplacer une séance en cas d'imprévu ?" }, a: { ar: "أكيد، في الباقات الفردية تقدر تعدّل الميعاد قبلها بـ 24 ساعة بسهولة.", fr: "Bien sûr, pour le coaching individuel vous pouvez reporter un cours jusqu'à 24 heures à l'avance." } },
+      { q: { ar: "هل الموقع ده قابل للتعديل باسمي وأسعاري؟", fr: "Puis-je personnaliser ce site avec mon nom et mes tarifs ?" }, a: { ar: "أيوه طبعاً! ده نموذج أولي جاهز، تقدر تعدل فيه اسم الأكاديمية أو المدرس، الأسعار، الدورات، وطرق التواصل.", fr: "Oui ! Ce modèle est prêt à être personnalisé avec votre nom, vos cours, vos tarifs et vos coordonnées." } }
+    ];
+
+    let state = {
+      lang: "ar",
+      courseFilter: "all",
+      labTab: "flashcards",
+      fcCat: "all",
+      fcIndex: 0,
+      fcFlipped: false,
+      quarterly: false,
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+      quizFinished: false
+    };
+
+    try {
+      const savedLang = localStorage.getItem("atelier_lang");
+      if (savedLang === "ar" || savedLang === "fr") state.lang = savedLang;
+    } catch (e) {}
+
+    function t(key) { return (i18n[state.lang] && i18n[state.lang][key]) || key; }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    function applyTranslations() {
+      const html = document.documentElement;
+      html.lang = state.lang;
+      html.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggleLabel").textContent = state.lang === "ar" ? "Français" : "العربية";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[state.lang][key] !== undefined) el.textContent = i18n[state.lang][key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (i18n[state.lang][key] !== undefined) el.setAttribute("placeholder", i18n[state.lang][key]);
+      });
+
+      renderCourses();
+      renderFlashcardCategories();
+      renderFlashcard();
+      renderQuiz();
+      renderPricing();
+      renderFAQ();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById("courseGrid");
+      const list = state.courseFilter === "all" ? coursesData : coursesData.filter(c => c.level === state.courseFilter);
+
+      grid.innerHTML = list.map(c => `
+        <article class="bg-[#FAF7F2] rounded-2xl border border-[#E6DDD0] p-6 flex flex-col justify-between hover:shadow-md hover:border-[#C86446]/50 transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-[#1E3A5F] text-white text-xs font-bold">${c.badge}</span>
+              <span class="text-xs font-medium text-[#64748B] flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                ${c.sessions} ${t("course_sessions")}
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-[#1E3A5F]">${c.title[state.lang]}</h3>
+            <p class="text-sm text-[#475569] leading-relaxed">${c.desc[state.lang]}</p>
+          </div>
+          <button type="button" data-course-book="${c.title[state.lang]}" class="mt-6 w-full py-2.5 rounded-full bg-white hover:bg-[#1E3A5F] text-[#1E3A5F] hover:text-white border border-[#D8CEBF] text-sm font-semibold transition-colors cursor-pointer">
+            ${t("course_book_btn")}
+          </button>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-course-book]").forEach(btn => {
+        btn.addEventListener("click", () => openBookingModal(btn.getAttribute("data-course-book")));
+      });
+
+      document.querySelectorAll(".course-filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-filter") === state.courseFilter;
+        btn.className = `course-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${active ? "bg-[#1E3A5F] text-white" : "bg-[#F0EAE0] text-[#1E3A5F] hover:bg-[#E4DACB]"}`;
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getFilteredFlashcards() {
+      return state.fcCat === "all" ? flashcardsData : flashcardsData.filter(f => f.cat === state.fcCat);
+    }
+
+    function renderFlashcardCategories() {
+      const wrap = document.getElementById("flashcardCategories");
+      wrap.innerHTML = flashcardCategories.map(cat => {
+        const active = cat.id === state.fcCat;
+        return `<button type="button" data-fccat="${cat.id}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${active ? "bg-[#C86446] text-white" : "bg-white border border-[#D8CEBF] text-[#1E3A5F] hover:bg-[#F0EAE0]"}">${cat[state.lang]}</button>`;
+      }).join("");
+
+      wrap.querySelectorAll("[data-fccat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.fcCat = btn.getAttribute("data-fccat");
+          state.fcIndex = 0;
+          state.fcFlipped = false;
+          renderFlashcardCategories();
+          renderFlashcard();
+        });
+      });
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      const card = list[state.fcIndex] || list[0];
+      const catObj = flashcardCategories.find(c => c.id === card.cat);
+
+      document.getElementById("fcCategoryBadge").textContent = catObj ? catObj[state.lang] : card.cat;
+      document.getElementById("fcFrench").textContent = card.fr;
+      document.getElementById("fcPhonetic").textContent = card.ph;
+      document.getElementById("fcArabic").textContent = card.ar;
+      document.getElementById("fcExampleFr").textContent = card.exFr;
+      document.getElementById("fcExampleAr").textContent = card.exAr;
+
+      const counterText = `${state.fcIndex + 1} / ${list.length}`;
+      document.getElementById("fcCounter").textContent = counterText;
+      document.getElementById("fcProgressBack").textContent = counterText;
+
+      const inner = document.getElementById("flashcardInner");
+      if (state.fcFlipped) inner.classList.add("is-flipped");
+      else inner.classList.remove("is-flipped");
+    }
+
+    function speakFrench(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast(t("toast_no_speech"));
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "fr-FR";
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast(t("toast_no_speech"));
+      }
+    }
+
+    function renderQuiz() {
+      const progressText = document.getElementById("quizProgressText");
+      const scoreText = document.getElementById("quizScoreText");
+      const bar = document.getElementById("quizProgressBar");
+      const body = document.getElementById("quizBody");
+
+      if (state.quizFinished) {
+        progressText.textContent = t("quiz_finish_title");
+        scoreText.textContent = t("quiz_score").replace("{s}", state.quizScore);
+        bar.style.width = "100%";
+        body.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-full bg-[#FAF0EB] text-[#C86446] flex items-center justify-center">
+              <i data-lucide="award" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#1E3A5F]">${t("quiz_finish_title")}</h3>
+            <p class="text-base text-[#475569]">${t("quiz_finish_msg").replace("{s}", state.quizScore).replace("{total}", quizData.length)}</p>
+            <button type="button" id="quizRetryBtn" class="px-6 py-2.5 rounded-full bg-[#1E3A5F] hover:bg-[#152942] text-white text-sm font-semibold cursor-pointer">${t("quiz_retry")}</button>
+          </div>
+        `;
+        document.getElementById("quizRetryBtn").addEventListener("click", () => {
+          state.quizIndex = 0; state.quizScore = 0; state.quizAnswered = false; state.quizFinished = false;
+          renderQuiz();
+        });
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      const q = quizData[state.quizIndex];
+      progressText.textContent = t("quiz_q_of").replace("{n}", state.quizIndex + 1).replace("{total}", quizData.length);
+      scoreText.textContent = t("quiz_score").replace("{s}", state.quizScore);
+      bar.style.width = `${Math.round((state.quizIndex / quizData.length) * 100)}%`;
+
+      body.innerHTML = `
+        <div class="text-center space-y-2">
+          <div class="text-xs font-medium text-[#64748B]">${t("quiz_prompt")}</div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#1E3A5F] font-serif-fr" dir="ltr">${q.fr}</div>
+        </div>
+        <div class="space-y-2.5">
+          ${q.options.map((opt, idx) => `<button type="button" data-qopt="${idx}" class="quiz-opt w-full text-start px-4 py-3.5 rounded-2xl border border-[#D8CEBF] bg-[#FAF7F2] hover:border-[#1E3A5F] text-sm font-medium text-[#1E3A5F] transition-all cursor-pointer">${opt[state.lang]}</button>`).join("")}
+        </div>
+        <div id="quizFeedback" class="hidden rounded-2xl p-4 text-sm font-medium"></div>
+        <div class="flex justify-end">
+          <button type="button" id="quizNextBtn" class="hidden px-5 py-2.5 rounded-full bg-[#C86446] hover:bg-[#AE5136] text-white text-sm font-semibold cursor-pointer">${t("quiz_next")}</button>
+        </div>
+      `;
+
+      body.querySelectorAll("[data-qopt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.quizAnswered) return;
+          state.quizAnswered = true;
+          const chosen = Number(btn.getAttribute("data-qopt"));
+          const feedback = document.getElementById("quizFeedback");
+          const nextBtn = document.getElementById("quizNextBtn");
+
+          body.querySelectorAll("[data-qopt]").forEach((b, i) => {
+            b.classList.remove("cursor-pointer", "hover:border-[#1E3A5F]");
+            b.disabled = true;
+            if (i === q.answer) b.className = "w-full text-start px-4 py-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-sm font-semibold text-emerald-900";
+            else if (i === chosen && chosen !== q.answer) b.className = "w-full text-start px-4 py-3.5 rounded-2xl border-2 border-rose-400 bg-rose-50 text-sm font-semibold text-rose-900";
+          });
+
+          if (chosen === q.answer) {
+            state.quizScore++;
+            feedback.className = "rounded-2xl p-4 text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
+            feedback.textContent = t("quiz_correct");
+          } else {
+            feedback.className = "rounded-2xl p-4 text-sm font-semibold bg-rose-50 text-rose-800 border border-rose-200";
+            feedback.textContent = `${t("quiz_wrong")} ${q.options[q.answer][state.lang]}`;
+          }
+          feedback.classList.remove("hidden");
+          scoreText.textContent = t("quiz_score").replace("{s}", state.quizScore);
+          nextBtn.classList.remove("hidden");
+        });
+      });
+
+      document.getElementById("quizNextBtn").addEventListener("click", () => {
+        if (state.quizIndex + 1 >= quizData.length) state.quizFinished = true;
+        else { state.quizIndex++; state.quizAnswered = false; }
+        renderQuiz();
+      });
+    }
+
+    function renderPricing() {
+      const grid = document.getElementById("pricingGrid");
+      const knob = document.getElementById("billingKnob");
+      const lMon = document.getElementById("labelMonthly");
+      const lQtr = document.getElementById("labelQuarterly");
+
+      if (state.quarterly) {
+        knob.style.transform = state.lang === "ar" ? "translateX(-1.75rem)" : "translateX(1.75rem)";
+        lQtr.className = "text-sm font-bold text-[#1E3A5F]";
+        lMon.className = "text-sm font-medium text-[#64748B]";
+      } else {
+        knob.style.transform = "translateX(0)";
+        lMon.className = "text-sm font-bold text-[#1E3A5F]";
+        lQtr.className = "text-sm font-medium text-[#64748B]";
+      }
+
+      grid.innerHTML = pricingData.map(p => {
+        const price = state.quarterly ? Math.round(p.monthly * 0.8) : p.monthly;
+        const featuredCls = p.featured ? "bg-[#1E3A5F] text-white border-[#1E3A5F] shadow-xl md:-translate-y-2" : "bg-[#FAF7F2] text-[#1E3A5F] border-[#E6DDD0]";
+        const checkCls = p.featured ? "text-[#FDE6DC]" : "text-[#C86446]";
+        const btnCls = p.featured ? "bg-[#C86446] hover:bg-[#AE5136] text-white" : "bg-white hover:bg-[#1E3A5F] text-[#1E3A5F] hover:text-white border border-[#D8CEBF]";
+        return `
+          <div class="relative rounded-3xl border p-7 flex flex-col justify-between transition-all ${featuredCls}">
+            ${p.featured ? `<span class="absolute -top-3 start-6 px-3 py-1 rounded-full bg-[#C86446] text-white text-[11px] font-bold shadow">${t("popular_badge")}</span>` : ""}
+            <div class="space-y-4">
+              <div>
+                <h3 class="text-xl font-bold">${p.title[state.lang]}</h3>
+                <p class="text-xs mt-1 ${p.featured ? "text-white/75" : "text-[#64748B]"}">${p.desc[state.lang]}</p>
+              </div>
+              <div class="pt-2 pb-4 border-b ${p.featured ? "border-white/15" : "border-[#E6DDD0]"}">
+                <span class="text-3xl font-extrabold">${price.toLocaleString("en-US")}</span>
+                <span class="text-xs ${p.featured ? "text-white/75" : "text-[#64748B]"} ms-1">${t("per_month")}</span>
+              </div>
+              <ul class="space-y-2.5 text-sm">
+                ${p.features[state.lang].map(f => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 ${checkCls}"></i><span class="${p.featured ? "text-white/90" : "text-[#334155]"}">${f}</span></li>`).join("")}
+              </ul>
+            </div>
+            <button type="button" data-plan-book="${p.title[state.lang]} (${price} ${t("per_month")})" class="mt-8 w-full py-3 rounded-full text-sm font-semibold transition-colors cursor-pointer ${btnCls}">${t("choose_plan")}</button>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-plan-book]").forEach(btn => {
+        btn.addEventListener("click", () => openBookingModal(btn.getAttribute("data-plan-book")));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderFAQ() {
+      const list = document.getElementById("faqList");
+      list.innerHTML = faqData.map((item, idx) => `
+        <div class="faq-item bg-white rounded-2xl border border-[#E6DDD0] overflow-hidden ${idx === 0 ? "open" : ""}">
+          <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between gap-4 text-start font-bold text-sm sm:text-base text-[#1E3A5F] cursor-pointer hover:bg-[#FAF7F2] transition-colors">
+            <span>${item.q[state.lang]}</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 shrink-0 text-[#C86446]"></i>
+          </button>
+          <div class="faq-content"><div class="faq-inner px-5 pb-4 text-sm text-[#475569] leading-relaxed">${item.a[state.lang]}</div></div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll(".faq-btn").forEach(btn => {
+        btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openBookingModal(planLabel) {
+      document.getElementById("bookPlan").value = planLabel || t("trial_label");
+      document.getElementById("bookingModal").classList.remove("hidden");
+    }
+
+    function closeBookingModal() {
+      document.getElementById("bookingModal").classList.add("hidden");
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "fr" : "ar";
+      try { localStorage.setItem("atelier_lang", state.lang); } catch (e) {}
+      applyTranslations();
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+
+    document.querySelectorAll("#mobileMenu a, #mobileMenu button").forEach(el => {
+      el.addEventListener("click", () => document.getElementById("mobileMenu").classList.add("hidden"));
+    });
+
+    document.querySelectorAll(".course-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.courseFilter = btn.getAttribute("data-filter");
+        renderCourses();
+      });
+    });
+
+    document.getElementById("tabFlashcards").addEventListener("click", () => {
+      state.labTab = "flashcards";
+      document.getElementById("flashcardsView").classList.remove("hidden");
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("tabFlashcards").className = "px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer bg-[#1E3A5F] text-white shadow-sm";
+      document.getElementById("tabQuiz").className = "px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer text-[#1E3A5F] hover:text-[#C86446]";
+    });
+
+    document.getElementById("tabQuiz").addEventListener("click", () => {
+      state.labTab = "quiz";
+      document.getElementById("flashcardsView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      document.getElementById("tabQuiz").className = "px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer bg-[#1E3A5F] text-white shadow-sm";
+      document.getElementById("tabFlashcards").className = "px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer text-[#1E3A5F] hover:text-[#C86446]";
+      renderQuiz();
+    });
+
+    document.getElementById("flashcardContainer").addEventListener("click", (e) => {
+      if (e.target.closest("#fcSpeakBtn")) return;
+      state.fcFlipped = !state.fcFlipped;
+      renderFlashcard();
+    });
+
+    document.getElementById("flashcardContainer").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcard();
+      }
+    });
+
+    document.getElementById("fcSpeakBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const list = getFilteredFlashcards();
+      const card = list[state.fcIndex] || list[0];
+      speakFrench(card.fr);
+    });
+
+    document.getElementById("fcPrev").addEventListener("click", () => {
+      const list = getFilteredFlashcards();
+      state.fcIndex = (state.fcIndex - 1 + list.length) % list.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcNext").addEventListener("click", () => {
+      const list = getFilteredFlashcards();
+      state.fcIndex = (state.fcIndex + 1) % list.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("billingToggle").addEventListener("click", () => {
+      state.quarterly = !state.quarterly;
+      renderPricing();
+    });
+
+    document.querySelectorAll("[data-open-booking]").forEach(btn => {
+      btn.addEventListener("click", () => openBookingModal(t("trial_label")));
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeBookingModal);
+    document.getElementById("bookingModal").addEventListener("click", (e) => {
+      if (e.target.id === "bookingModal") closeBookingModal();
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("bookName").value.trim();
+      const contact = document.getElementById("bookContact").value.trim();
+      const levelSelect = document.getElementById("bookLevel");
+      const level = levelSelect.options[levelSelect.selectedIndex].text;
+      const timeSelect = document.getElementById("bookTime");
+      const timeSlot = timeSelect.options[timeSelect.selectedIndex].text;
+      const plan = document.getElementById("bookPlan").value.trim();
+
+      const message = state.lang === "ar"
+        ? `مرحباً مسيو مصطفى جبر، أرغب في حجز حصة:\n- الاسم: ${name}\n- التواصل: ${contact}\n- المستوى: ${level}\n- الوقت المفضل: ${timeSlot}\n- الدورة / الباقة: ${plan}`
+        : `Bonjour Monsieur Mostafa Gabr, je souhaite réserver un cours :\n- Nom : ${name}\n- Contact : ${contact}\n- Niveau : ${level}\n- Créneau : ${timeSlot}\n- Cours / Formule : ${plan}`;
+
+      const waUrl = `https://wa.me/201141382219?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      closeBookingModal();
+      showToast(t("toast_booked"));
+      e.target.reset();
+    });
+
+    applyTranslations();
+  </script>
+</body>
+</html>
